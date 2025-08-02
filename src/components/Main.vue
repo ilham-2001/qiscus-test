@@ -14,6 +14,8 @@ import type { Room } from '@/interfaces/interface'
 import RoomList from '@/components/RoomList.vue'
 import ChatView from '@/components/ChatView.vue'
 
+import { useRoomStore } from '@/stores/counter'
+
 import users from '@/data/list_rooms.json'
 
 export default defineComponent({
@@ -30,9 +32,13 @@ export default defineComponent({
   setup() {
     const roomList = users.data.customer_rooms
     const selectedRoom = ref<Room | null>(null)
+    const roomId = ref<number | null>(null)
 
     const onSelectedRoom = (room: Room) => {
+      console.log(room.room_id, roomId.value);
+      
       selectedRoom.value = room
+      roomId.value = room.room_id
     }
 
     return {

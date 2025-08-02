@@ -20,3 +20,8 @@ export interface Room {
   user_avatar_url: string
   user_id: string
 }
+
+export interface Message {
+  sender: string,
+  receiver: string
+}

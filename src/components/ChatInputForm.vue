@@ -1,17 +1,34 @@
 <template>
 
-  <div class="flex p-2 justify-between gap-2">
-    <input class="min-w-[80%] p-2" type="text">
-    <button class="min-w-[20%] border border-gray-200 rounded-xl">Send</button>
+  <div class="border border-gray-200 flex p-2 justify-between gap-2">
+    <input class="min-w-[80%] p-2" type="text" v-model="message" @keyup.enter="sendMessage" placeholder="Type a message">
+    <button class="min-w-[20%] border border-gray-200 rounded-xl" @click="sendMessage">Send</button>
   </div>
 
 </template>
 
 <script lang="ts">
-  import { defineComponent } from 'vue';
+  import { defineComponent, ref } from 'vue';
 
   export default defineComponent({
-    name: 'ChatInputForm'
+    name: 'ChatInputForm',
+    emits: ['send-message'],
+    setup(_, {emit}) {
+      const message = ref('')
+
+      const sendMessage = () => {
+        if (message.value.trim() === "") {
+          return
+        }
+        emit('send-message', message.value)
+        message.value = ''
+      }
+
+      return {
+        sendMessage,
+        message
+      }
+    }
   })
 
 </script>
