@@ -1,6 +1,6 @@
 <template>
 
-  <div :class="['w-max border p-3 border-gray-300 rounded-t-lg rounded-br-lg max-w-[400px]', from === 'sender'? 'self-end': '']">
+  <div :class="['w-max border p-3 border-gray-300 rounded-t-lg max-w-[400px]', from === 'sender'? 'self-end rounded-bl-lg': 'rounded-br-lg']">
     {{ message }}
   </div>
 

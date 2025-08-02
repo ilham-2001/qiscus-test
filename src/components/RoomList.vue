@@ -4,7 +4,7 @@
       v-for="room in roomList"
       :key="room.room_id"
       @click="onClickRoom(room)"
-      class="flex gap-2 items-center p-2 rounded-lg border border-black"
+      :class="['flex gap-2 items-center p-2 rounded-lg border', roomId === room.room_id? 'border-green-500': '']"
     >
       <img class="h-[24px]" :src="room.user_avatar_url" alt="Profile avatar" />
       <div class="flex flex-col">
@@ -21,6 +21,8 @@
 <script lang="ts">
 import { defineComponent, type PropType } from 'vue'
 import type { Room } from '@/interfaces/interface'
+import { useRoomStore } from '@/stores/roomState'
+import { storeToRefs } from 'pinia'
 
 export default defineComponent({
   name: 'RoomList',
@@ -35,8 +37,12 @@ export default defineComponent({
       emit('selected-room', room)
     }
 
+    const roomStore = useRoomStore()
+    const { roomId } = storeToRefs(roomStore)
+
     return {
       onClickRoom,
+      roomId
     }
   },
 })

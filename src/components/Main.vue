@@ -8,13 +8,14 @@
 </template>
 
 <script lang="ts">
-import { defineComponent, ref } from 'vue'
+import { defineComponent } from 'vue'
 import type { Room } from '@/interfaces/interface'
 
 import RoomList from '@/components/RoomList.vue'
 import ChatView from '@/components/ChatView.vue'
 
-import { useRoomStore } from '@/stores/counter'
+import { storeToRefs } from 'pinia'
+import { useRoomStore } from '@/stores/roomState'
 
 import users from '@/data/list_rooms.json'
 
@@ -30,21 +31,19 @@ export default defineComponent({
     },
   },
   setup() {
-    const roomList = users.data.customer_rooms
-    const selectedRoom = ref<Room | null>(null)
-    const roomId = ref<number | null>(null)
+    const roomList = users.data.customer_rooms as Room[]
+
+    const roomStore = useRoomStore()
+    const { selectedRoom } = storeToRefs(roomStore)
 
     const onSelectedRoom = (room: Room) => {
-      console.log(room.room_id, roomId.value);
-      
-      selectedRoom.value = room
-      roomId.value = room.room_id
+      roomStore.selectRoom(room)
     }
 
     return {
       roomList,
       onSelectedRoom,
-      selectedRoom,
+      selectedRoom: selectedRoom
     }
   },
 })

@@ -7,7 +7,7 @@
         </div>
       </header>
       <!-- This for chat view bubble -->
-      <div class="flex flex-1 flex-col p-2 gap-2">
+      <div class="flex flex-1 flex-col p-2 gap-2 overflow-auto scrollbar-hide">
         <div class="flex flex-col gap-1" v-for="(msg, index) in messageSent" :key="index">
           <MessageBubble
             from="sender"
