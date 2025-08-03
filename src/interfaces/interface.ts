@@ -14,7 +14,7 @@ export interface Room {
   last_customer_timestamp: string
   name: string
   room_badge?: string
-  room_id: number
+  room_id: string
   room_type: string
   source: string
   user_avatar_url: string

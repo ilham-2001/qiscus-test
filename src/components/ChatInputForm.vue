@@ -8,19 +8,23 @@
 </template>
 
 <script lang="ts">
-  import { defineComponent, ref } from 'vue';
+  import { useMessageStore } from '@/stores/messageState';
+import { defineComponent, ref } from 'vue';
 
   export default defineComponent({
     name: 'ChatInputForm',
     emits: ['send-message'],
-    setup(_, {emit}) {
+    setup() {
       const message = ref('')
+      
+      const messageStore = useMessageStore()
 
       const sendMessage = () => {
         if (message.value.trim() === "") {
           return
         }
-        emit('send-message', message.value)
+
+        messageStore.onSendMessage(message.value)
         message.value = ''
       }
 

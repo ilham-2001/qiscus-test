@@ -23,22 +23,30 @@ import { defineComponent, type PropType } from 'vue'
 import type { Room } from '@/interfaces/interface'
 import { useRoomStore } from '@/stores/roomState'
 import { storeToRefs } from 'pinia'
+import { useMessageStore } from '@/stores/messageState'
 
 export default defineComponent({
   name: 'RoomList',
-  emits: ['selected-room'],
   props: {
     roomList: {
       type: Object as PropType<Room[]>,
     },
   },
-  setup(_, { emit }) {
-    const onClickRoom = (room: Room) => {
-      emit('selected-room', room)
-    }
-
+  setup() {
     const roomStore = useRoomStore()
-    const { roomId } = storeToRefs(roomStore)
+    const { roomId, moveToOtherRoom } = storeToRefs(roomStore)
+
+    const onClickRoom = (room: Room) => {
+
+    // if (moveToOtherRoom && roomId !== null) {
+    //   const messageStore = useMessageStore()
+
+    //   const existInLocal = localStorage.getItem('chat-history') !== null
+      
+    //   messageStore.saveToLocal(existInLocal, roomId.value?? '')
+    // }
+      roomStore.selectRoom(room)
+    }
 
     return {
       onClickRoom,
