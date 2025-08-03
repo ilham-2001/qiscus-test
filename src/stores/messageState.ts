@@ -21,7 +21,7 @@ export const useMessageStore = defineStore('message', () => {
 
     if (localData !== null) {
       for (const record of localData) {
-        if (record.roomid === roomid ) {
+        if (record.roomid === roomid ) {          
           messageSent.value = record.history
         }
       }
@@ -61,14 +61,18 @@ export const useMessageStore = defineStore('message', () => {
           )
         }
       }
-      messageSent.value = []
     }
+  }
+
+  const emptyCurrentHistoryMessage = () => {
+    messageSent.value = []
   }
 
 
   return {
     saveToLocal,
     loadFromLocal,
+    emptyCurrentHistoryMessage,
     messageSent,
     onSendMessage,
   }

@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import HelloWorld from './components/Main.vue'
+import MainComponent from './components/Main.vue'
 </script>
 
 <template>
-  <HelloWorld msg="This is a message from hell"></HelloWorld>
+  <router-view />
+  <!-- <MainComponent msg="This is a message from hell"></MainComponent> -->
 </template>
 
 <style scoped></style>

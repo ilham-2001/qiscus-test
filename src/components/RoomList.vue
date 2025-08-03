@@ -24,6 +24,7 @@ import type { Room } from '@/interfaces/interface'
 import { useRoomStore } from '@/stores/roomState'
 import { storeToRefs } from 'pinia'
 import { useMessageStore } from '@/stores/messageState'
+import { useRouter } from 'vue-router'
 
 export default defineComponent({
   name: 'RoomList',
@@ -34,23 +35,21 @@ export default defineComponent({
   },
   setup() {
     const roomStore = useRoomStore()
-    const { roomId, moveToOtherRoom } = storeToRefs(roomStore)
+    const messageStore = useMessageStore()
+    const router = useRouter()
+
+    const { selectedRoom } = storeToRefs(roomStore)
 
     const onClickRoom = (room: Room) => {
 
-    // if (moveToOtherRoom && roomId !== null) {
-    //   const messageStore = useMessageStore()
-
-    //   const existInLocal = localStorage.getItem('chat-history') !== null
-      
-    //   messageStore.saveToLocal(existInLocal, roomId.value?? '')
-    // }
       roomStore.selectRoom(room)
+      messageStore.emptyCurrentHistoryMessage()
+      router.push(`/chat/${room.room_id}`)
     }
 
     return {
       onClickRoom,
-      roomId
+      selectedRoom
     }
   },
 })

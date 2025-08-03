@@ -8,14 +8,20 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      name: 'home',
-      component: Main
-    },
-    {
-      path: '/chat/:roomId',
-      name: 'chat',
-      component: ChatView,
-      props: true,
+      component: Main,
+      children: [
+        {
+          path: '',
+          name: 'home',
+          component: { template: '<div class="flex items-center justify-center w-full">Start to Chat Now</div>' },
+        },
+        {
+          path: 'chat/:roomId',
+          name: 'chat',
+          component: ChatView,
+          props: true,
+        },
+      ],
     },
   ],
 })

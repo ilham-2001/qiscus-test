@@ -9,6 +9,8 @@
 
 <script lang="ts">
   import { useMessageStore } from '@/stores/messageState';
+import { useRoomStore } from '@/stores/roomState';
+import { storeToRefs } from 'pinia';
 import { defineComponent, ref } from 'vue';
 
   export default defineComponent({
@@ -18,6 +20,8 @@ import { defineComponent, ref } from 'vue';
       const message = ref('')
       
       const messageStore = useMessageStore()
+      const roomStore = useRoomStore()
+      const { roomId } = storeToRefs(roomStore)
 
       const sendMessage = () => {
         if (message.value.trim() === "") {
@@ -25,6 +29,10 @@ import { defineComponent, ref } from 'vue';
         }
 
         messageStore.onSendMessage(message.value)
+
+        const existInLocal = localStorage.getItem('chat-history') !== null
+        messageStore.saveToLocal(existInLocal, roomId.value?? '')
+        
         message.value = ''
       }
 
